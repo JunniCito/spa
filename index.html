@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Para mi niña hermosa 💖</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === VARIABLES DE COLOR CUTE & GLAM === */
+        :root {
+            --bg-base: #fff5f7;
+            --pink-primary: #ff4d6d;
+            --pink-soft: #ffccd5;
+            --gold-accent: #ffb703;
+            --text-dark: #590d22;
+            --text-gray: #805b65;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent; /* Quita el cuadro gris al tocar en iPhone */
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-base);
+            /* Fondo con degradado radial suave con destellos dorados */
+            background: radial-gradient(circle at center, #fffafd 0%, #ffeaf1 100%);
+            min-height: 100dvh; /* Altura dinámica perfecta para Safari en iOS */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: var(--text-dark);
+        }
+
+        /* === PANTALLA 1: EL REGALO === */
+        #gift-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            z-index: 10;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            cursor: pointer;
+        }
+
+        .gift-emoji {
+            font-size: 140px;
+            animation: floatGift 3s ease-in-out infinite;
+            filter: drop-shadow(0 15px 25px rgba(255, 77, 109, 0.35));
+        }
+
+        .tap-instruction {
+            margin-top: 25px;
+            background: linear-gradient(135deg, var(--pink-primary), var(--pink-primary));
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: 1.5px;
+            box-shadow: 0 12px 25px rgba(255, 77, 109, 0.4);
+            animation: pulseBtn 2s infinite;
+        }
+
+        /* === PANTALLA 2: EL VOUCHER DE BELLEZA TIERNO === */
+        #voucher-screen {
+            opacity: 0;
+            transform: scale(0.8) translateY(30px);
+            pointer-events: none;
+            transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 5;
+            width: 90%;
+            max-width: 390px; /* Tamaño perfecto para un Pro Max */
+        }
+
+        .voucher-card {
+            background: var(--card-bg);
+            border-radius: 35px; /* Bordes muy redondeados estilo Apple */
+            overflow: hidden; /* Para que la imagen respete los bordes redondos */
+            box-shadow: 0 25px 60px rgba(89, 13, 34, 0.18);
+            position: relative;
+            border: 1px solid rgba(255, 77, 109, 0.1);
+        }
+
+        /* Imagen estética de interior de Salón de Belleza */
+        .salon-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 4px solid var(--pink-soft);
+        }
+
+        /* Contenido del ticket */
+        .voucher-content {
+            padding: 30px 25px 35px 25px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--pink-primary);
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+
+        .subtitle {
+            font-family: 'Tenor Sans', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* Línea punteada de ticket con glamour */
+        .divider {
+            border-top: 3px dotted var(--pink-soft);
+            margin: 25px 0;
+            position: relative;
+        }
+
+        /* Agujeros del ticket a los lados con un toque dorado */
+        .divider::before, .divider::after {
+            content: '';
+            position: absolute;
+            top: -15px;
+            width: 30px;
+            height: 30px;
+            background-color: var(--bg-base);
+            border-radius: 50%;
+        }
+        .divider::before { left: -40px; box-shadow: inset -5px 0 10px rgba(0,0,0,0.05); }
+        .divider::after { right: -40px; box-shadow: inset 5px 0 10px rgba(0,0,0,0.05); }
+
+        /* Detalles de la cita */
+        .details-box {
+            margin-bottom: 30px;
+        }
+
+        .spa-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 0.98rem;
+            color: var(--text-gray);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .icon {
+            font-size: 1.3rem;
+        }
+
+        /* Botón de Google Maps optimizado con degradado glam */
+        .btn-maps {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            color: white;
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 28px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            box-shadow: 0 12px 25px rgba(255, 117, 140, 0.45);
+            transition: transform 0.2s;
+        }
+
+        .btn-maps:active {
+            transform: scale(0.95);
+        }
+
+        /* === ANIMACIONES === */
+        @keyframes floatGift {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        @keyframes pulseBtn {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Corazones & Destellos (Lluvia tierno/glam) */
+        .floating-heart {
+            position: absolute;
+            z-index: 20;
+            pointer-events: none;
+            animation: fallAndSway 4s ease-in-out forwards;
+        }
+
+        @keyframes fallAndSway {
+            0% { transform: translateY(-10vh) scale(0.5) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110dvh) scale(1.3) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="gift-screen" onclick="openGift()">
+        <div class="gift-emoji">🎀</div>
+        <div class="tap-instruction">Ábreme, hermosa ✨</div>
+    </div>
+
+    <div id="voucher-screen">
+        <div class="voucher-card">
+            
+<img src="https://charliecolifestyle.es/wp-content/uploads/2015/11/Sal%C3%B3n-HAIRMORE_REVLON-PROFESSIONAL-7-640x424.jpg" alt="Día de Salón de Belleza" class="salon-image">            
+            <div class="voucher-content">
+                <h1>Para Priss</h1>
+                <div class="subtitle">Tu momento de belleza</div>
+                
+                <div class="divider"></div>
+
+                <div class="details-box">
+                    <div class="spa-name">FAMILY SPA MARIETTA</div>
+                    
+                    <div class="info-row">
+                        <span class="icon">📅</span> 
+                        <span>Mié, 29 abr 2026 a las 9:30 AM</span>
+                    </div>
+                    
+                    <div class="info-row">
+                        <span class="icon">📍</span> 
+                        <span>2323 Shallowford Rd # 113,<br>Marietta, GA 30066</span>
+                    </div>
+                </div>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Family+Spa+Marietta+2323+Shallowford+Rd+113+Marietta+GA" target="_blank" class="btn-maps">
+                    <span>Llevame ahí</span> 🗺️
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Lógica para abrir el regalo y crear corazones/destellos
+        function openGift() {
+            const giftScreen = document.getElementById('gift-screen');
+            const voucherScreen = document.getElementById('voucher-screen');
+
+            // 1. Desaparece el regalo con estilo
+            giftScreen.style.transform = 'scale(0.3) rotate(180deg)';
+            giftScreen.style.opacity = '0';
+            setTimeout(() => {
+                giftScreen.style.display = 'none';
+            }, 600);
+
+            // 2. Aparece la tarjeta del voucher glam
+            voucherScreen.style.opacity = '1';
+            voucherScreen.style.transform = 'scale(1) translateY(0)';
+            voucherScreen.style.pointerEvents = 'auto';
+
+            // 3. Activar lluvia mágica (más tierno/glam)
+            createHearts();
+        }
+
+        function createHearts() {
+            // Emojis tiernos y glam: Corazones, destellos, lazos y flores
+            const emojis = ['💖', '✨', '🌸', '🎀', '💕', '💎', '🌸', '✨'];
+            
+            for (let i = 0; i < 45; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                // Posición horizontal aleatoria
+                heart.style.left = Math.random() * 100 + 'vw';
+                
+                // Variación en tamaño y tiempo para que se vea natural y mágico
+                const size = Math.random() * 1.6 + 1.2;
+                heart.style.fontSize = size + 'rem';
+                
+                // El tiempo de caída varía para dar efecto de cascada
+                const duration = Math.random() * 2 + 3.5;
+                heart.style.animationDuration = duration + 's';
+                heart.style.animationDelay = (Math.random() * 0.8) + 's';
+
+                document.body.appendChild(heart);
+
+                // Limpiar del DOM al terminar la caída (4s de duración + retrasos)
+                setTimeout(() => {
+                    heart.remove();
+                }, (duration + 1) * 1000);
+            }
+        }
+    </script>
+</body>
+</html>
